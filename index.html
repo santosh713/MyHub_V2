@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Hub — Home</title>
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur" style="border-color:var(--border); background:color-mix(in oklab, var(--bg) 92%, transparent)">
+    <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg">My Hub</a>
+      <button id="navToggle" class="sm:hidden px-3 py-2 rounded border">☰</button>
+      <ul id="navLinks" class="hidden sm:flex gap-4 items-center">
+        <li><a class="nav-link" href="features/hours-tracker.html">Hours Tracker</a></li>
+        <li><a class="nav-link" href="#">Feature 2</a></li>
+        <li><a class="nav-link" href="#">Feature 3</a></li>
+        <li><a class="nav-link" href="#">Feature 4</a></li>
+        <li><button id="themeToggle" class="px-3 py-1 rounded border">Theme</button></li>
+      </ul>
+    </nav>
+    <div id="mobileMenu" class="sm:hidden hidden border-t">
+      <ul class="flex flex-col p-2 gap-2">
+        <li><a class="nav-link" href="features/hours-tracker.html">Hours Tracker</a></li>
+        <li><a class="nav-link" href="#">Feature 2</a></li>
+        <li><a class="nav-link" href="#">Feature 3</a></li>
+        <li><a class="nav-link" href="#">Feature 4</a></li>
+        <li><button id="themeToggleMobile" class="px-3 py-2 rounded border">Theme</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-semibold mb-2">Welcome 👋</h1>
+    <p class="text-gray-600 dark:text-gray-300">Pick a feature from the navbar to begin.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <a href="features/hours-tracker.html" class="block p-4 rounded-xl border bg-white hover:shadow-sm transition dark:bg-gray-900">Hours Tracker — Hours Tracker</a>
+      <a href="#" class="block p-4 rounded-xl border bg-white hover:shadow-sm transition dark:bg-gray-900">Feature 2</a>
+      <a href="#" class="block p-4 rounded-xl border bg-white hover:shadow-sm transition dark:bg-gray-900">Feature 3</a>
+      <a href="#" class="block p-4 rounded-xl border bg-white hover:shadow-sm transition dark:bg-gray-900">Feature 4</a>
+    </div>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

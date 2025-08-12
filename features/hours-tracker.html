@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Hub — Hours Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Global + Feature CSS -->
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../styles/hours-tracker.css" />
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b" style="border-color:var(--border); background:color-mix(in oklab, var(--bg) 92%, transparent)">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="../index.html" class="font-semibold text-lg">My Hub</a>
+      <button id="navToggle" class="sm:hidden px-3 py-2 rounded border" style="border-color:var(--border)">☰</button>
+      <ul id="navLinks" class="hidden sm:flex gap-4 items-center">
+        <li><a class="nav-link active" href="hours-tracker.html">Hours Tracker</a></li>
+        <li><a class="nav-link" href="feature2.html">Feature 2</a></li>
+        <li><a class="nav-link" href="feature3.html">Feature 3</a></li>
+        <li><a class="nav-link" href="feature4.html">Feature 4</a></li>
+        <li><button id="themeToggle" class="px-3 py-1 rounded border" style="border-color:var(--border)">Theme</button></li>
+      </ul>
+    </nav>
+    <div id="mobileMenu" class="sm:hidden hidden border-t" style="border-color:var(--border)">
+      <ul class="flex flex-col p-2 gap-2">
+        <li><a class="nav-link active" href="hours-tracker.html">Hours Tracker</a></li>
+        <li><a class="nav-link" href="feature2.html">Feature 2</a></li>
+        <li><a class="nav-link" href="feature3.html">Feature 3</a></li>
+        <li><a class="nav-link" href="feature4.html">Feature 4</a></li>
+        <li><button id="themeToggleMobile" class="px-3 py-2 rounded border" style="border-color:var(--border)">Theme</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Status strip -->
+    <section class="p-4 rounded-2xl border" style="background:var(--card); border-color:var(--border)">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="statusDot" class="inline-block w-3 h-3 rounded-full bg-[var(--muted)]"></span>
+          <div>
+            <div class="text-sm" style="color:color-mix(in srgb, var(--text) 65%, #888)">Status</div>
+            <div id="statusText" class="font-semibold">Off shift</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="meter"><div class="label">Shift Start</div><div id="shiftStart" class="value">—</div></div>
+          <div class="meter"><div class="label">Elapsed</div><div id="elapsed" class="value monospace">00:00:00</div><div id="breakBadge" class="hidden text-xs mt-1 rounded-full px-2 py-0.5 inline-block bg-amber-100 text-amber-800">On Break</div></div>
+          <div class="meter"><div class="label">Today Total</div><div id="todayTotal" class="value monospace">00:00</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="p-4 rounded-2xl border" style="background:var(--card); border-color:var(--border)">
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btnClockIn" class="btn-primary text-lg py-4">Clock In</button>
+        <button id="btnClockOut" class="btn-danger text-lg py-4" disabled>Clock Out</button>
+        <button id="btnBreak" class="btn-outline text-lg py-3 col-span-1" disabled>Start Break</button>
+        <button id="btnNote" class="btn-outline text-lg py-3 col-span-1">Add Note</button>
+      </div>
+
+      <!-- DISCLOSURES -->      
+      </div>
+      </div>
+
+      <button id="toggleManual" class="btn-outline w-full mt-4 flex items-center justify-center gap-2" aria-expanded="false" aria-controls="manualShift">
+        <span class="btn-label">Add Manual Shift</span>
+      </button>
+      <div id="manualShift" class="hidden mt-3" role="region" aria-labelledby="toggleManual">
+        <div class="rounded-xl border" style="border-color:var(--border)">
+          <div class="px-4 py-2 text-sm font-semibold" style="background:color-mix(in oklab, var(--card) 90%, var(--muted))">Create Manual Shift</div>
+          <div class="p-4 grid gap-3 sm:grid-cols-4">
+            <div class="sm:col-span-2 grid gap-2">
+              <label for="manualStart" class="text-sm">Start</label>
+              <input id="manualStart" type="datetime-local" class="input" />
+            </div>
+            <div class="sm:col-span-2 grid gap-2">
+              <label for="manualEnd" class="text-sm">End</label>
+              <input id="manualEnd" type="datetime-local" class="input" />
+            </div>
+            <div class="sm:col-span-2 grid gap-2">
+              <label for="manualBreakMin" class="text-sm">Break (minutes, optional)</label>
+              <input id="manualBreakMin" type="number" min="0" step="5" placeholder="e.g., 30" class="input" />
+            </div>
+            <div class="sm:col-span-2 grid gap-2">
+              <label for="manualNote" class="text-sm">Note (optional)</label>
+              <input id="manualNote" type="text" class="input" placeholder="Shift details" />
+            </div>
+            <div class="sm:col-span-4">
+              <button id="btnCreateManualShift" class="btn-primary w-full sm:w-auto">Add Shift</button>
+            </div>
+          </div>
+          <p class="px-4 pb-4 text-xs" style="color:color-mix(in srgb, var(--text) 65%, #888)">Mobile devices show a scroll-style time picker for the fields above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Timesheet -->
+    <section class="p-4 rounded-2xl border" style="background:var(--card); border-color:var(--border)">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-semibold">Weekly Timesheet</h2>
+        <div class="flex gap-2 items-center">
+          <button id="prevWeek" class="btn-outline" aria-label="Previous week">◀</button>
+          <div id="weekLabel" class="px-3 py-2 rounded border text-sm" style="border-color:var(--border)"></div>
+          <button id="nextWeek" class="btn-outline" aria-label="Next week">▶</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--border)">
+        <table class="w-full text-sm">
+          <thead class="text-left" style="background:color-mix(in oklab, var(--card) 90%, var(--muted))">
+            <tr class="border-b" style="border-color:var(--border)">
+              <th class="py-2 px-3">Day</th>
+              <th class="px-3">Shifts</th>
+              <th class="px-3">Total (h:mm)</th>
+            </tr>
+          </thead>
+          <tbody id="timesheetBody"></tbody>
+          <tfoot class="border-t" style="background:color-mix(in oklab, var(--card) 90%, var(--muted)); border-color:var(--border)">
+            <tr>
+              <td class="py-2 px-3 font-semibold">Week Total</td>
+              <td></td>
+              <td id="weekTotal" class="px-3 font-semibold">0:00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="btnExportCSV" class="btn-outline">Export CSV</button>
+        <button id="btnCopyText" class="btn-outline">Copy Summary</button>
+        <button id="btnSaveDrive" class="btn-outline">Save to Sheets</button>
+        <button id="btnLoadDrive" class="btn-outline">Load from Sheets</button>
+        <a id="mailtoLink" class="btn-outline" href="#" download>Email Hours</a>
+      </div>
+    </section>
+
+    <!-- Recent Shifts -->
+    <section class="p-4 rounded-2xl border" style="background:var(--card); border-color:var(--border)">
+      <h2 class="font-semibold mb-2">Recent Shifts</h2>
+      <ul id="recentList" class="space-y-1 text-sm"></ul>
+    </section>
+  </main>
+
+  <!-- Global + Feature JS -->
+  <script src="../script.js"></script>
+  <script src="../scripts/hours-tracker.js"></script>
+</body>
+</html>

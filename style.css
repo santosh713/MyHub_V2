@@ -1,0 +1,74 @@
+/*
+  Global design tokens (warm orange palette + FB-like surfaces)
+  Light palette on :root; Dark overrides on .dark
+*/
+:root {
+  /* Surfaces & text */
+  --bg: #ffffff;           /* page background */
+  --card: #ffffff;         /* cards/nav surfaces */
+  --border: #E5E7EB;       /* gray-200 */
+  --text: #111827;         /* gray-900 */
+  --muted: #F6F7F8;        /* subtle gray background */
+
+  /* Accent (oranges) */
+  --accent-700: #CC5500;
+  --accent-600: #FF6E00;   /* primary */
+  --accent-500: #FF8C00;
+  --accent-450: #FF5F1F;
+  --accent-400: #F28500;
+  --accent-100: #FED8B1;
+}
+
+/* ✅ Correct dark-mode override (was `.dark :root` before) */
+.dark {
+  --bg: #18191A;           /* FB dark */
+  --card: #242526;         /* FB dark surface */
+  --border: #3A3B3C;       /* FB dark border */
+  --text: #E4E6EB;         /* FB dark text */
+  --muted: #1F2022;        /* muted dark */
+
+  --accent-700: #B44800;   /* slightly muted oranges for dark */
+  --accent-600: #FF6E00;
+  --accent-500: #FF8C00;
+  --accent-450: #FF5F1F;
+  --accent-400: #F28500;
+  --accent-100: #5A2A00;
+}
+
+/* Base */
+body { background: var(--bg); color: var(--text); }
+.nav-link { padding: 0.5rem 0.75rem; border-radius: 0.5rem; display: inline-block; }
+.nav-link:hover { background: color-mix(in srgb, var(--muted) 80%, transparent); }
+.nav-link.active { background: color-mix(in srgb, var(--muted) 90%, transparent); }
+
+/* Cards */
+.feature-card { border: 1px solid var(--border); background: var(--card); border-radius: 1rem; overflow: hidden; transition: box-shadow .2s ease, transform .05s ease; }
+.feature-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-1px); }
+.feature-thumb { height: 10.5rem; background-size: cover; background-position: center; position: relative; }
+.badge { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent-600) 15%, var(--accent-100)); color: var(--text); }
+
+/* Buttons */
+.btn-primary { background: var(--accent-600); color: #fff; border-radius: 0.75rem; padding: 0.5rem 1rem; border: 1px solid color-mix(in srgb, var(--accent-700) 40%, transparent); box-shadow: 0 1px 0 rgba(0,0,0,.06) inset; }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-primary:active { transform: translateY(0.5px); }
+.btn-primary:disabled { opacity: .5; }
+
+.btn-danger { background:#dc2626; color:white; border-radius:0.75rem; padding:0.5rem 1rem; border:1px solid #b91c1c; }
+.btn-danger:hover { filter: brightness(0.95); }
+
+.btn-outline { background: var(--card); color: var(--text); border:1px solid var(--border); border-radius:0.75rem; padding:0.5rem 1rem; }
+.btn-outline:hover { background: color-mix(in srgb, var(--muted) 60%, var(--card)); }
+
+/* Inputs */
+.input { width:100%; padding:0.5rem 0.75rem; border:1px solid var(--border); border-radius:0.5rem; background: var(--card); color: var(--text); }
+
+/* Meters */
+.meter .label { font-size: .75rem; color: color-mix(in srgb, var(--text) 60%, #999); }
+.meter .value { font-size: 1.25rem; font-weight: 600; }
+
+/* Hours page extras */
+.monospace { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+/* Small ergonomics */
+input[type="datetime-local"], input[type="time"], input[type="number"], input[type="text"] { font-size: 16px; }
+@media (max-width: 380px) { .btn-primary, .btn-danger, .btn-outline { width: 100%; } }

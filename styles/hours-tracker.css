@@ -1,0 +1,22 @@
+/* Hours Tracker specific tweaks */
+:root {
+  --muted: rgba(0,0,0,0.05);
+}
+.dark :root {
+  --muted: rgba(255,255,255,0.08);
+}
+summary { outline: none; }
+
+
+/* Inputs look nicer and bigger on mobile */
+input[type="datetime-local"],
+input[type="time"],
+input[type="number"],
+input[type="text"] {
+  font-size: 16px; /* avoids iOS zoom */
+}
+
+/* Buttons full-width on very small screens */
+@media (max-width: 380px) {
+  .btn-primary, .btn-danger, .btn-outline { width: 100%; }
+}
